@@ -1,4 +1,5 @@
 const { chromium } = require('playwright');
+const fs=require('fs');const LOGO='data:image/png;base64,'+fs.readFileSync('../assets/ATK_logo_紫字.png').toString('base64');
 const P = {
   A:{name:'① 深海藍＋暖橘', main:'#1F4E79', acc:'#F28C28', bg:'#F4F6FA', card:'#DCE6F2'},
   B:{name:'② 青綠＋珊瑚',   main:'#0F6E6E', acc:'#FF7A59', bg:'#F5F8F7', card:'#D8EDEA'},
@@ -24,9 +25,10 @@ h1{position:absolute;left:110px;top:136px;font-size:64px;font-weight:900;color:$
 .av svg{width:300px;margin-bottom:24px}
 .pal{position:absolute;right:40px;top:40px;display:flex;gap:10px;font-size:20px;align-items:center;color:#556}
 .sw{width:44px;height:44px;border-radius:8px;border:1px solid #0002}
+.logo{position:absolute;right:48px;top:36px;height:150px}
 .pg{position:absolute;left:110px;bottom:40px;font-size:22px;color:#8893a0}
 </style></head><body><div class="bar"></div>
-<div class="pal">${p.name}　${[p.main,p.acc,p.bg,p.card,'#1E2A38'].map(c=>`<div class="sw" style="background:${c}"></div>`).join('')}</div>
+<img class="logo" src="${LOGO}">
 <div class="tag"><span>0-1</span>HR 正確使用 AI</div>
 <h1>AI 能幫你做的三件事</h1>
 <div class="cards">
@@ -35,8 +37,8 @@ h1{position:absolute;left:110px;top:136px;font-size:64px;font-weight:900;color:$
  <div class="c">${icon.table(p.main,p.acc)}<div class="n">3</div><div><div class="t">會整理</div><div class="d">表格、報告、面試追問題</div></div></div>
 </div>
 <div class="av"><svg viewBox="0 0 100 110"><circle cx="50" cy="32" r="22" fill="${p.main}" opacity=".35"/><path d="M8 108 Q10 62 50 60 Q90 62 92 108Z" fill="${p.main}" opacity=".35"/></svg>虛擬人物位置（子母畫面）</div>
-<div class="pg">P1｜用 AI 做招募</div>
+<div class="pg">P1｜用 AI 做招募｜講師 Lola</div>
 </body></html>`;
 (async()=>{const b=await chromium.launch();const pg=await b.newPage({viewport:{width:1920,height:1080},deviceScaleFactor:1});
-for(const k of Object.keys(P)){await pg.setContent(html(P[k]));await pg.waitForTimeout(300);await pg.screenshot({path:`P1_色調${k}.png`});}
+for(const k of ['A']){await pg.setContent(html(P[k]));await pg.waitForTimeout(300);await pg.screenshot({path:`P1_定稿示意.png`});}
 await b.close();})();
