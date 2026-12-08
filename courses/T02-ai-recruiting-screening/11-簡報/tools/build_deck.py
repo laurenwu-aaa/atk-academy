@@ -100,7 +100,7 @@ add('P20b','B','2-2',head('2-2',LEC['2-2'],'每一批也要整體檢查')+cards(
 add('P21','A','2-2',head('2-2',LEC['2-2'],'貼履歷前，先問三題')+bullets(['這個工具在公司的<b>核准清單</b>裡嗎？','用的是<b>企業帳號</b>，還是個人帳號？','對話紀錄<b>保存多久</b>、誰能刪除？'])+'<p class="note">答不出來，就先不要貼。細節請跟 IT 和法務確認。</p>','P21','hero')
 add('P21b','A','2-2',head('2-2',LEC['2-2'],'打錯分，要改哪裡？')+'<div class="tree"><div class="tr"><p class="tq">只有一份沒照規則<br>（例如沒附引號）</p><p class="arr">→</p><p class="ta">重跑那一份</p></div><div class="tr"><p class="tq">很多份在同一項打不準</p><p class="arr">→</p><p class="ta">修評分描述（模板 A）</p></div></div>'+statement('先修<b>標準</b>，再修 prompt。'))
 SIX=['摘要','篩選數字','建議面試名單','灰色帶說明','AI 使用說明','請主管決定的事']
-add('P22','A','3-1',head('3-1',LEC['3-1'],'一頁報告，固定六段')+'<div class="six6">'+''.join(f'<p><span class="n6">{i}</span>{t}</p>' for i,t in enumerate(SIX,1))+'</div><p class="note">主管通常只有五分鐘：一頁、看得出重點、知道要決定什麼。</p>','P22','hero')
+add('P22','A','3-1',head('3-1',LEC['3-1'],'一頁報告，固定六段')+'<div class="six6">'+''.join(f'<p class="s6"><span class="n6">{i}</span>{t}</p>' for i,t in enumerate(SIX,1))+'</div><p class="note">主管通常只有五分鐘：一頁、看得出重點、知道要決定什麼。</p>','P22','hero')
 add('P22b','B','3-1',head('3-1',LEC['3-1'],'主管最常問的三個問題')+'<div class="qa">'+''.join(f'<div class="qr"><p class="qq">「{q}」</p><p class="qn">→ 第 {n} 段</p><p class="qs">{s}</p></div>' for q,n,s in [('分數低，為什麼要面試？','4','灰色帶說明'),('AI 評的可靠嗎？','5','AI 使用說明'),('其他 80 幾份呢？','2','篩選數字')])+'</div><p class="note">三題都先寫在報告裡，會議就會很快。</p>')
 add('P23','A','3-1',head('3-1',LEC['3-1'],'交出去之前')+'<div class="facts"><p class="f">HR <b>逐行</b>核對數字和引號</p></div>'+statement('這是 <b>HR 的報告</b>，<br>不是 AI 的報告。')+'<p class="note">AI 幫你寫得更快，但署名的人是你。</p>','P23','hero')
 add('P23b','A','3-1',head('3-1',LEC['3-1'],'面試後，回頭校正')+bullets(['A 的人，面試表現真的比較好嗎？','C+ 拉進來的人，表現如何？','某一項分數高的人都不理想？→ 修那一項的描述'])+'<p class="note">每招一次人，評分基準就更準一點。</p>','P23b','hero')
@@ -221,6 +221,27 @@ section .chip{{display:inline-block;color:#fff;font-weight:900;font-size:36px;bo
 .td{{display:flex;align-items:center;gap:28px;background:#fffffff2;border-radius:20px;padding:20px 30px}} .td p{{font-size:38px;line-height:1.4}}
 .offers{{display:flex;flex-direction:column;gap:24px}}
 .of{{background:#fffffff2;border-radius:22px;padding:28px 36px;border-left:12px solid {M}}} .ol{{font-size:28px;color:{ACC};font-weight:700}}
+
+/* 動畫：進場（標題、插圖、清單依序浮現）＋逐步顯示（fragment，講到哪一點才出現） */
+@keyframes rise{{from{{opacity:0;transform:translateY(28px)}}}}
+@keyframes fadein{{from{{opacity:0}}}}
+@keyframes pop{{from{{opacity:0;transform:scale(.85)}}}}
+section .tag{{animation:rise .5s ease-out both}}
+section h2,section.cover h1{{animation:rise .6s ease-out .1s both}}
+section .hero-img{{animation:fadein .9s ease-out both}}
+section .side{{animation:pop .6s ease-out .3s both}}
+section .ladder .rung,section .bars .br,section .six p,section .ppl .pp,section .stack .sk{{animation:rise .5s ease-out both}}
+section .ladder .rung:nth-child(1),section .bars .br:nth-child(1),section .six p:nth-child(1),section .ppl .pp:nth-child(1),section .stack .sk:nth-child(1){{animation-delay:0.35s}}
+section .ladder .rung:nth-child(2),section .bars .br:nth-child(2),section .six p:nth-child(2),section .ppl .pp:nth-child(2),section .stack .sk:nth-child(2){{animation-delay:0.45s}}
+section .ladder .rung:nth-child(3),section .bars .br:nth-child(3),section .six p:nth-child(3),section .ppl .pp:nth-child(3),section .stack .sk:nth-child(3){{animation-delay:0.55s}}
+section .ladder .rung:nth-child(4),section .bars .br:nth-child(4),section .six p:nth-child(4),section .ppl .pp:nth-child(4),section .stack .sk:nth-child(4){{animation-delay:0.65s}}
+section .ladder .rung:nth-child(5),section .bars .br:nth-child(5),section .six p:nth-child(5),section .ppl .pp:nth-child(5),section .stack .sk:nth-child(5){{animation-delay:0.75s}}
+section .ladder .rung:nth-child(6),section .bars .br:nth-child(6),section .six p:nth-child(6),section .ppl .pp:nth-child(6),section .stack .sk:nth-child(6){{animation-delay:0.85s}}
+section .ladder .rung:nth-child(7),section .bars .br:nth-child(7),section .six p:nth-child(7),section .ppl .pp:nth-child(7),section .stack .sk:nth-child(7){{animation-delay:0.95s}}
+section .ladder .rung:nth-child(8),section .bars .br:nth-child(8),section .six p:nth-child(8),section .ppl .pp:nth-child(8),section .stack .sk:nth-child(8){{animation-delay:1.05s}}
+section.cover .sub,section.cover .kw,section.cover .by{{animation:rise .6s ease-out .4s both}}
+section .fragment{{opacity:0;transform:translateY(28px);transition:opacity .5s ease-out,transform .5s ease-out}}
+section .fragment.visible{{opacity:1;transform:none}}
 section.cover{{padding:180px 128px 160px 152px}}
 .cover .eyebrow{{font-size:34px;font-weight:700;color:{ACC}}}
 .cover h1{{font-size:120px;font-weight:900;color:{M};margin:16px 0 8px;line-height:1.1}}
@@ -229,6 +250,10 @@ section.cover{{padding:180px 128px 160px 152px}}
 .cover .by{{font-size:36px;color:#4A5868;margin-top:64px}}
 '''
 
+FRAG={'P1':['card'],'P2':['card grey'],'P3':['stmt'],'P4':['step'],'P5':['f'],'P5b':['file'],'P9':['ba'],'P9b':['pt'],
+ 'P10':['cc ok','cc no'],'P10b':['col ask'],'P11':['v good'],'P12':['ex'],'P13':['card'],'P15b':['bub b','stmt'],'P17':['sl','sl on'],
+ 'P19':['sc on'],'P20':['v good','kick'],'P20b':['card'],'P21':['pt'],'P21b':['tr','stmt'],'P22':['s6'],'P22b':['qr'],
+ 'P23':['stmt'],'P23b':['pt'],'P24':['td'],'P25':['of']}
 def build(out,amap=None):
     N=notes()
     loc=lambda k: os.path.relpath(os.path.join(ROOT,'assets','ai_images',k+'.jpg'),out) if not amap else amap[k]
@@ -238,6 +263,7 @@ def build(out,amap=None):
     for i,(sid,lay,lec,body,img,cls) in enumerate(S,1):
         order.append(sid)
         body=re.sub(r'@@(\w+)@@',lambda m:loc(m.group(1)),body)
+        for c in FRAG.get(sid,[]): body=body.replace(f'class="{c}"',f'class="{c} fragment"')
         classes=' '.join(x for x in [ 'b' if lay=='B' else 'a', cls] if x)
         hero=f'<img class="hero-img" src="{loc(img)}" alt="AI 生成插圖">\n' if img else ''
         bar='' if sid=='cover' else '<div class="bar"></div>\n'
@@ -254,7 +280,7 @@ def build(out,amap=None):
     open(os.path.join(out,'project','deck.json'),'w',encoding='utf-8').write(json.dumps(deck,ensure_ascii=False,indent=1))
     # 本機預覽頁
     secs=''.join(open(os.path.join(out,'project','slides',s+'.html'),encoding='utf-8').read() for s in order)
-    open(os.path.join(out,'preview.html'),'w',encoding='utf-8').write(f'<!DOCTYPE html><html><head><meta charset="utf-8"><style>body{{margin:0}}section{{width:1920px;height:1080px}}aside{{display:none}}{CSS}</style></head><body>{secs}</body></html>')
+    open(os.path.join(out,'preview.html'),'w',encoding='utf-8').write(f'<!DOCTYPE html><html><head><meta charset="utf-8"><style>body{{margin:0}}section{{width:1920px;height:1080px}}aside{{display:none}}*{{animation:none!important;transition:none!important}}{CSS}</style></head><body>{secs}</body></html>')
     return order
 if __name__=='__main__':
     ap=argparse.ArgumentParser(); ap.add_argument('--out',required=True); ap.add_argument('--assets-map')

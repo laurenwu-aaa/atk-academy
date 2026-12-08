@@ -112,6 +112,27 @@ section .chip{display:inline-block;color:#fff;font-weight:900;font-size:36px;bor
 .td{display:flex;align-items:center;gap:28px;background:#fffffff2;border-radius:20px;padding:20px 30px} .td p{font-size:38px;line-height:1.4}
 .offers{display:flex;flex-direction:column;gap:24px}
 .of{background:#fffffff2;border-radius:22px;padding:28px 36px;border-left:12px solid #1F4E79} .ol{font-size:28px;color:#F28C28;font-weight:700}
+
+/* 動畫：進場（標題、插圖、清單依序浮現）＋逐步顯示（fragment，講到哪一點才出現） */
+@keyframes rise{from{opacity:0;transform:translateY(28px)}}
+@keyframes fadein{from{opacity:0}}
+@keyframes pop{from{opacity:0;transform:scale(.85)}}
+section .tag{animation:rise .5s ease-out both}
+section h2,section.cover h1{animation:rise .6s ease-out .1s both}
+section .hero-img{animation:fadein .9s ease-out both}
+section .side{animation:pop .6s ease-out .3s both}
+section .ladder .rung,section .bars .br,section .six p,section .ppl .pp,section .stack .sk{animation:rise .5s ease-out both}
+section .ladder .rung:nth-child(1),section .bars .br:nth-child(1),section .six p:nth-child(1),section .ppl .pp:nth-child(1),section .stack .sk:nth-child(1){animation-delay:0.35s}
+section .ladder .rung:nth-child(2),section .bars .br:nth-child(2),section .six p:nth-child(2),section .ppl .pp:nth-child(2),section .stack .sk:nth-child(2){animation-delay:0.45s}
+section .ladder .rung:nth-child(3),section .bars .br:nth-child(3),section .six p:nth-child(3),section .ppl .pp:nth-child(3),section .stack .sk:nth-child(3){animation-delay:0.55s}
+section .ladder .rung:nth-child(4),section .bars .br:nth-child(4),section .six p:nth-child(4),section .ppl .pp:nth-child(4),section .stack .sk:nth-child(4){animation-delay:0.65s}
+section .ladder .rung:nth-child(5),section .bars .br:nth-child(5),section .six p:nth-child(5),section .ppl .pp:nth-child(5),section .stack .sk:nth-child(5){animation-delay:0.75s}
+section .ladder .rung:nth-child(6),section .bars .br:nth-child(6),section .six p:nth-child(6),section .ppl .pp:nth-child(6),section .stack .sk:nth-child(6){animation-delay:0.85s}
+section .ladder .rung:nth-child(7),section .bars .br:nth-child(7),section .six p:nth-child(7),section .ppl .pp:nth-child(7),section .stack .sk:nth-child(7){animation-delay:0.95s}
+section .ladder .rung:nth-child(8),section .bars .br:nth-child(8),section .six p:nth-child(8),section .ppl .pp:nth-child(8),section .stack .sk:nth-child(8){animation-delay:1.05s}
+section.cover .sub,section.cover .kw,section.cover .by{animation:rise .6s ease-out .4s both}
+section .fragment{opacity:0;transform:translateY(28px);transition:opacity .5s ease-out,transform .5s ease-out}
+section .fragment.visible{opacity:1;transform:none}
 section.cover{padding:180px 128px 160px 152px}
 .cover .eyebrow{font-size:34px;font-weight:700;color:#F28C28}
 .cover h1{font-size:120px;font-weight:900;color:#1F4E79;margin:16px 0 8px;line-height:1.1}

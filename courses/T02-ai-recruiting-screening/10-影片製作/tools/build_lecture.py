@@ -61,6 +61,37 @@ def slide_for(material, assets, last):
     return last
 
 
+ORD = "一二三四五六七八九"
+XF = 0.4  # 逐步顯示的淡入秒數
+
+
+def step_images(slide):
+    """回傳 P1_s0.png…P1_sN.png（逐步顯示）；沒有就回傳 []。"""
+    if not slide:
+        return []
+    base = slide[:-4]
+    out, k = [], 0
+    while os.path.exists(f"{base}_s{k}.png"):
+        out.append(f"{base}_s{k}.png")
+        k += 1
+    return out if len(out) > 1 else []
+
+
+def step_times(text, n_frag, d):
+    """依逐字稿裡「第一、第二…」（或「一，二，」）出現的位置，決定每一點何時出現；找不到就平均分配。回傳每一張的開始秒數。"""
+    for pat in ("第{}", "{}，"):
+        pos, start = [], 0
+        for i in range(n_frag):
+            j = text.find(pat.format(ORD[i]), start) if i < len(ORD) else -1
+            if j < 0:
+                break
+            pos.append(j)
+            start = j + 1
+        if len(pos) == n_frag:
+            return [0.0] + [d * j / max(len(text), 1) for j in pos]
+    return [d * k / (n_frag + 1) for k in range(n_frag + 1)]
+
+
 def build(args):
     segs = parse_segments(args.script, args.lecture)
     os.makedirs(args.out, exist_ok=True)
@@ -90,8 +121,23 @@ def build(args):
         elif layout in ("A", "B"):
             if not slide:
                 sys.exit(f"{sid} 是 {layout} 畫面，找不到簡報頁（素材欄：{material}）")
-            bg = ["-loop", "1", "-t", f"{d:.3f}", "-i", slide]
-            bgf = f"[0:v]scale={W}:{H}:force_original_aspect_ratio=decrease,pad={W}:{H}:(ow-iw)/2:(oh-ih)/2:white,fps={FPS},setsar=1[bg]"
+            steps = step_images(slide)
+            if steps:
+                st = step_times(text, len(steps) - 1, d)
+                bg, parts = [], []
+                for k, img in enumerate(steps):
+                    seg_len = (st[k + 1] if k + 1 < len(st) else d) - st[k] + XF
+                    bg += ["-loop", "1", "-t", f"{seg_len:.3f}", "-i", img]
+                    parts.append(f"[{k}:v]scale={W}:{H},fps={FPS},setsar=1,format=yuv420p[s{k}]")
+                chain, prev = [], "s0"
+                for k in range(1, len(steps)):
+                    off = max(st[k] - XF / 2, 0.01)
+                    chain.append(f"[{prev}][s{k}]xfade=transition=fade:duration={XF}:offset={off:.3f}[x{k}]")
+                    prev = f"x{k}"
+                bgf = ";".join(parts + chain) + f";[{prev}]trim=duration={d:.3f},setpts=PTS-STARTPTS[bg]"
+            else:
+                bg = ["-loop", "1", "-t", f"{d:.3f}", "-i", slide]
+                bgf = f"[0:v]scale={W}:{H}:force_original_aspect_ratio=decrease,pad={W}:{H}:(ow-iw)/2:(oh-ih)/2:white,fps={FPS},setsar=1[bg]"
         else:  # V
             bg = ["-f", "lavfi", "-t", f"{d:.3f}", "-i", f"color=c=0xF4F6FA:s={W}x{H}:r={FPS}"]
             bgf = "[0:v]null[bg]"
@@ -104,15 +150,17 @@ def build(args):
                 av = ["-loop", "1", "-t", f"{d:.3f}", "-i", avatar_png]
             else:
                 sys.exit("V／B／E 畫面需要 avatar/<講次>.mp4 或 avatar.png")
+            nb = bg.count("-i")
             if layout == "V":
-                avf = f"[1:v]scale=-2:{H - 120},fps={FPS},setsar=1[av];[bg][av]overlay=(W-w)/2:H-h[v]"
+                avf = f"[{nb}:v]scale=-2:{H - 120},fps={FPS},setsar=1[av];[bg][av]overlay=(W-w)/2:H-h[v]"
             else:
-                avf = f"[1:v]scale={PIP_W}:-2,fps={FPS},setsar=1[av];[bg][av]overlay=W-w-40:H-h-40[v]"
+                avf = f"[{nb}:v]scale={PIP_W}:-2,fps={FPS},setsar=1[av];[bg][av]overlay=W-w-40:H-h-40[v]"
             inputs, fc = bg + av + ["-i", audio], f"{bgf};{avf}"
-            ai = 2
+            ai = nb + 1
         else:
+            nb = bg.count("-i")
             inputs, fc = bg + ["-i", audio], f"{bgf};[bg]null[v]"
-            ai = 1
+            ai = nb
 
         clip = os.path.join(tmp, f"{sid}.mp4")
         run(["ffmpeg", "-y", "-v", "error", *inputs, "-filter_complex", fc, "-map", "[v]", "-map", f"{ai}:a",
