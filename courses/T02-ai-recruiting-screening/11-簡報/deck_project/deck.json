@@ -1,0 +1,83 @@
+{
+ "v": 5,
+ "createdOnFiles": {
+  "v": 1,
+  "at": "2026-12-08T09:29:31Z"
+ },
+ "lists": "css",
+ "format": {
+  "v": 1,
+  "shared": [
+   "project/deck.css"
+  ]
+ },
+ "title": "T02 用 AI 做招募｜30 分鐘免費課簡報",
+ "order": [
+  "cover",
+  "P1",
+  "P2",
+  "P3",
+  "P4",
+  "P5",
+  "P5b",
+  "P6",
+  "P7",
+  "P8",
+  "P9",
+  "P9b",
+  "P10",
+  "P10b",
+  "P11",
+  "P12",
+  "P13",
+  "P14",
+  "P15",
+  "P15b",
+  "P16",
+  "P16b",
+  "P17",
+  "P17b",
+  "P18",
+  "P19",
+  "P20",
+  "P20b",
+  "P21",
+  "P21b",
+  "P22",
+  "P22b",
+  "P23",
+  "P23b",
+  "P24",
+  "P25"
+ ],
+ "cover": "cover",
+ "sections": {
+  "s0": {
+   "description": "開場：HR 正確使用 AI",
+   "start": "cover"
+  },
+  "s1": {
+   "description": "第 1 課：打分數",
+   "start": "P6"
+  },
+  "s2": {
+   "description": "第 2 課：去識別與抓出 AI 打錯分",
+   "start": "P18"
+  },
+  "s3": {
+   "description": "第 3 課：一頁報告給主管",
+   "start": "P22"
+  },
+  "s4": {
+   "description": "結語與加碼",
+   "start": "P24"
+  }
+ },
+ "faces": {
+  "noto-sans-tc": {
+   "family": "Noto Sans TC",
+   "href": "https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;700;900&display=swap"
+  }
+ },
+ "designSystems": []
+}
