@@ -1,0 +1,18 @@
+start,image,transition,note
+0,cover.png,cut,0-1-1
+31.51,cover.png,cut,0-1-2（暫代：N01_痛點 新頁還沒做）
+56.82,cover.png,cut,0-1-3（暫代：N02_適合誰 新頁還沒做）
+82.02,P1_s0.png,cut,0-1-4
+87.40,P1_s1.png,fade,講到「第一」
+95.08,P1_s2.png,fade,講到「第二」
+105.38,P1_s3.png,fade,講到「第三」
+116.89,P2_s0.png,cut,0-1-5
+121.56,P2_s1.png,fade,講到「第一」
+129.30,P2_s2.png,fade,講到「第二」
+139.80,P2_s3.png,fade,講到「再來最後一點」（第三點）
+152.46,P3_s0.png,cut,0-1-6
+167.42,P3_s1.png,fade,講到「所以其實問題不在用 AI」
+172.03,P4_s0.png,cut,0-1-7
+178.52,P4_s1.png,fade,講到「第一課」
+189.02,P4_s2.png,fade,講到「第二課」
+199.62,P4_s3.png,fade,講到「第三」
