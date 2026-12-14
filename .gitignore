@@ -1,0 +1,9 @@
+# 影片、聲音與聽寫原始檔不進 repo（檔案大、也可能含個資）
+*.mp4
+*.mov
+*.m4a
+*.wav
+*.mp3
+*_words.json
+__pycache__/
+.DS_Store
