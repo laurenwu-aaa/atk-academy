@@ -7,3 +7,7 @@
 *_words.json
 __pycache__/
 .DS_Store
+
+# 例外：成品影片（12/15 本人同意放公開 repo）
+!courses/T02-ai-recruiting-screening/10-影片製作/成品影片/**/*.mp4
+!courses/T02-ai-recruiting-screening/10-影片製作/成品影片/*.mp4

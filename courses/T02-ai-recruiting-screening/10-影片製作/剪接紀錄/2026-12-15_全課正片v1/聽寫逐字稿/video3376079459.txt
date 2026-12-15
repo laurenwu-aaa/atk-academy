@@ -1,0 +1,16 @@
+报告的第二段,我们筛选数字。用一个小表格就好。A，有几位，B，C，有几位，C，有几位，。
+这个时候主管一眼就可以知道说这一批的履历整体的品质,也知道说你筛掉的人有哪些,这些全部都是有根据的。
+我们可以看晴川的报告里面,建议面试的其实有三位。C01，90，A�亮点，就是两年内开发了18家的新客户。
+C04，C�C，C，C，C，C，C，C，C，C，C，C，C，C，C，C，C，C，C，C，C，C，C，C，C，C，C，C，C，C，C，C，C，C，C�C，C，C，C，C，C，C�C，C，C�C，C，C�C，C�C，C�C，C�C，C，
+C，C�C�C�C�C�C�C�C�C�C�C�C�C�C�C�C�C�C�C�C�C�C�C�C�C�C�C�C�C�C�C�C�C�C�C�C�C�C�C�C�C�C�C�C�C�C�C�C�C�C�C�C�C�C�C�C�C�C�C�C�C�C�C�C�C�C�C�C�C�C�C�C�C
+C�C�C�C�C�C�C�C�C�C�C�C�C�C�C�C�C�C�C�C�C�C�C�C�C�C�C�C�C�C�C�C�C�C�C�C�C�C�C�C�C�C�C�C�C�C�C�C�C�C�C�C�C�C�C�C�C�C�C�C�C�C�C�C�C�C�C�C�C�C�C�C�C�C�
+C�C�C�C�C�C�C�C�C�C�C�C�C�C�C�C�C�C�C�C�C�C�C�C�C�C�C�C�C�C�C�C�C�C�C�C�C�C�C�C�C�C�C�C�C�C�C�C�C�C�C�C�C�C�C�C�C�C�C�C�C�C�C�C�C�C�C�C�C�C�C�C�C�C�
+C�C�C�C�C�C�C�C�C�C�C�C�C�C�C�C�C�C�C�C�C�C�C�C�C�C�C�C�C�C�C�C�C�C�C�C�C�C�C�C�C�C�C�C�C�C�C�C�C�C�C�C�C�C�C�C�C�C�C�C�C�C�C�C�C�C�C�C�C�C�C�C�C�C�
+Ai 这地带说明写着职称不是业务但有两年协助B2B的洽谈口译经验
+加上10个月独立处理批发买家开发成果是有数字的建议面试
+我们在第5段AI使用说明写清楚了哪些核准工具履歷已经去世别化
+抽查发现C06由AI推论的内容已更正
+C05出现了疑似提示注入
+这一段其实可以让主管知道这份名单是怎么来的可不可信
+第6段只要主管去做决定
+同不同意这三位以及面试时间谁一起来去做面试
