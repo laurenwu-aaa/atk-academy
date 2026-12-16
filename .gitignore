@@ -11,3 +11,6 @@ __pycache__/
 # 例外：成品影片（12/15 本人同意放公開 repo）
 !courses/T02-ai-recruiting-screening/10-影片製作/成品影片/**/*.mp4
 !courses/T02-ai-recruiting-screening/10-影片製作/成品影片/*.mp4
+
+# 例外：AITokenKing 學院 通用片頭片尾（12/16 本人定版）
+!brand/片頭片尾/*.mp4
